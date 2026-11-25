@@ -109,7 +109,15 @@ public class NumberTriangle {
     //       value of wherever you ended up. An empty path means "stay here".
     //       Hint: String#charAt(int) and String#length() are all you need for the
     //       iterative version; a recursive version can use String#substring(1).
-    return 0;
+    if (path.isEmpty()){
+      return this.getRoot();
+    }
+    else if (path.charAt(0) == 'r') {
+      return this.right.retrieve(path.substring(1));
+    }
+    else {
+      return this.left.retrieve(path.substring(1));
+    }
   }
 
   /**
@@ -173,6 +181,7 @@ public class NumberTriangle {
 
     // We need to return the top of the NumberTriangle, so here is a variable for it.
     NumberTriangle top = null;
+    NumberTriangle[] prev = null;
 
     String line = br.readLine();
     while (line != null) {
@@ -185,7 +194,23 @@ public class NumberTriangle {
       //       this row; make a NumberTriangle for each one, then wire this row up
       //       as the children of the previous row. Remember the aliasing: the
       //       right child of one node is the left child of the next node over.
+      String[] parts = line.split(" ");
+      NumberTriangle[] curr = new NumberTriangle[parts.length];
+      for (int i = 0; i < parts.length; i++) {
+        int value = Integer.parseInt(parts[i]);
+        curr[i] = new NumberTriangle(value);
+      }
 
+      if (prev == null) {
+        top = curr[0];
+      } else {
+        for (int i = 0; i < prev.length; i++) {
+          prev[i].left = curr[i];
+          prev[i].right = curr[i + 1];
+        }
+      }
+
+      prev = curr;
       // read the next line
       line = br.readLine();
     }
